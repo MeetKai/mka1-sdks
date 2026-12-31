@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.20.12 — 2026-12-31
+No SDK method changes.
+
 ## v0.20.11 — 2026-12-31
 ### Other changes
 * `Sdk.Llm.Evals.UpdateRun()`: Added

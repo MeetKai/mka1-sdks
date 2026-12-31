@@ -20,7 +20,7 @@ namespace MeetKai.MKA1.Types.Requests
         public HTTPMetadata HttpMeta { get; set; } = default!;
 
         /// <summary>
-        /// The org's repositories.
+        /// The team's repositories.
         /// </summary>
         public ListReposResponseBody? Object { get; set; }
     }

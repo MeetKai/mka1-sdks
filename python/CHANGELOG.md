@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.31.12 — 2026-12-31
+No SDK method changes.
+
 ## v0.31.11 — 2026-12-31
 ### Other changes
 * `sdk.llm.evals.update_run()`: Added

@@ -69,12 +69,12 @@ class ListReposRequest(BaseModel):
 
 
 class ListReposResponseTypedDict(TypedDict):
-    r"""The org's repositories."""
+    r"""The team's repositories."""
 
     repos: List[RepoTypedDict]
 
 
 class ListReposResponse(BaseModel):
-    r"""The org's repositories."""
+    r"""The team's repositories."""
 
     repos: List[Repo]

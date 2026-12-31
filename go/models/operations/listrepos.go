@@ -30,7 +30,7 @@ func (l *ListReposRequest) GetXOnBehalfOf() *string {
 	return l.XOnBehalfOf
 }
 
-// ListReposResponseBody - The org's repositories.
+// ListReposResponseBody - The team's repositories.
 type ListReposResponseBody struct {
 	Repos []components.Repo `json:"repos"`
 }
@@ -44,7 +44,7 @@ func (l *ListReposResponseBody) GetRepos() []components.Repo {
 
 type ListReposResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// The org's repositories.
+	// The team's repositories.
 	Object *ListReposResponseBody
 }
 

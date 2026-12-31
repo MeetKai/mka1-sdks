@@ -58,7 +58,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListRepoTagsResponse> ListAsync(
@@ -100,7 +101,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteRepoTagResponse> DeleteAsync(
@@ -159,7 +161,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListRepoTagsResponse> ListAsync(
@@ -388,7 +391,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteRepoTagResponse> DeleteAsync(

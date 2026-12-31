@@ -30,8 +30,10 @@ namespace MeetKai.MKA1
         /// List the caller's org's repositories.
         /// </summary>
         /// <remarks>
-        /// Returns every repository in the caller's org (needs `read:repos`).<br/>
-        /// Read-only. With `kind`, only repositories of that kind; an untyped<br/>
+        /// Returns the repositories of the team the request is acting in (needs<br/>
+        /// `read:repos`): the team of the API key, or of the session. A<br/>
+        /// repository that has no team recorded yet is listed for every team of<br/>
+        /// its org. Read-only. With `kind`, only repositories of that kind; an untyped<br/>
         /// (legacy, `kind: null`) repository appears in the unfiltered listing<br/>
         /// only.<br/>
         /// <br/>
@@ -114,7 +116,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteRepoResponse> DeleteAsync(
@@ -146,7 +149,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetRepoResponse> GetAsync(
@@ -230,8 +234,10 @@ namespace MeetKai.MKA1
         /// List the caller's org's repositories.
         /// </summary>
         /// <remarks>
-        /// Returns every repository in the caller's org (needs `read:repos`).<br/>
-        /// Read-only. With `kind`, only repositories of that kind; an untyped<br/>
+        /// Returns the repositories of the team the request is acting in (needs<br/>
+        /// `read:repos`): the team of the API key, or of the session. A<br/>
+        /// repository that has no team recorded yet is listed for every team of<br/>
+        /// its org. Read-only. With `kind`, only repositories of that kind; an untyped<br/>
         /// (legacy, `kind: null`) repository appears in the unfiltered listing<br/>
         /// only.<br/>
         /// <br/>
@@ -688,7 +694,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteRepoResponse> DeleteAsync(
@@ -889,7 +896,8 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 503 response.
+        /// plane requires an identity placed in an org and a team (user + org +&lt;br/&gt;<br/>
+        /// team). Thrown when the API returns a 401, 403, 404 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetRepoResponse> GetAsync(

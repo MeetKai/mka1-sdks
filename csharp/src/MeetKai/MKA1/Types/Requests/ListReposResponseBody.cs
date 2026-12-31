@@ -15,7 +15,7 @@ namespace MeetKai.MKA1.Types.Requests
     using System.Collections.Generic;
 
     /// <summary>
-    /// The org's repositories.
+    /// The team's repositories.
     /// </summary>
     public class ListReposResponseBody
     {

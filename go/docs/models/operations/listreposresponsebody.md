@@ -1,6 +1,6 @@
 # ListReposResponseBody
 
-The org's repositories.
+The team's repositories.
 
 
 ## Fields

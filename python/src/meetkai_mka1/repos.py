@@ -35,8 +35,10 @@ class Repos(BaseSDK):
     ) -> models.ListReposResponse:
         r"""List the caller's org's repositories
 
-        Returns every repository in the caller's org (needs `read:repos`).
-        Read-only. With `kind`, only repositories of that kind; an untyped
+        Returns the repositories of the team the request is acting in (needs
+        `read:repos`): the team of the API key, or of the session. A
+        repository that has no team recorded yet is listed for every team of
+        its org. Read-only. With `kind`, only repositories of that kind; an untyped
         (legacy, `kind: null`) repository appears in the unfiltered listing
         only.
 
@@ -148,8 +150,10 @@ class Repos(BaseSDK):
     ) -> models.ListReposResponse:
         r"""List the caller's org's repositories
 
-        Returns every repository in the caller's org (needs `read:repos`).
-        Read-only. With `kind`, only repositories of that kind; an untyped
+        Returns the repositories of the team the request is acting in (needs
+        `read:repos`): the team of the API key, or of the session. A
+        repository that has no team recorded yet is listed for every team of
+        its org. Read-only. With `kind`, only repositories of that kind; an untyped
         (legacy, `kind: null`) repository appears in the unfiltered listing
         only.
 

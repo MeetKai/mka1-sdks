@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 815f84eb96cc5027ebc66032e0724e43
+  docChecksum: e1e094c66c3a362474bca8b95b0d7fc1
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.31.11
-  configChecksum: d04436a6245ee6dbc27e645a238cd69f
+  releaseVersion: 0.31.12
+  configChecksum: 25c03c16f8ff258314e73e86cba2e6bc
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 23efffcf-2fa8-47e4-bee5-e638cd548d16
-  pristine_commit_hash: 2ad06131bfe29c4e16198852d89d49e527bb122d
-  pristine_tree_hash: 1a8889a87fa68f24d1b010b3ff79da36e67f7e7c
+  generation_id: f88521a2-900e-4728-87e3-0d5c3cc25fb2
+  pristine_commit_hash: 32c6d257b6ddcf765f2944615594e81ba84c375d
+  pristine_tree_hash: 9660dbbc923f1e0065b6ee8bdbafc64d1df81f8e
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:eb4c0b657aec018e311ab2dc1c3b610faa9815ab
-    pristine_git_object: 6cef2508edc5c5a9d2f75282f76edab99dfc9fce
+    last_write_checksum: sha1:59deb5f23b19c6a7a4afd1176faed8c3c69b2ff8
+    pristine_git_object: 475d85d0e2473ada57ce01d9cc947170f6436a33
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:9115af6df7b3a6aad183744d90f3008413a4c49f
-    pristine_git_object: abd2f730c443992dfdc3d0583fb5a8abbf620c1c
+    last_write_checksum: sha1:9b3b3197d6c7729f545e72f16b22a8608c4d72f5
+    pristine_git_object: bd3a63a195a430f25d1ab652ea1ce74da4d95856
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -5410,8 +5410,8 @@ trackedFiles:
     pristine_git_object: a62fd67660f1c7771fd03a58d15d3439f2779c77
   src/meetkai_mka1/models/listreposop.py:
     id: 456f78adebcb
-    last_write_checksum: sha1:620bc0ee2f66deefa3588c59c74c671b920cf38d
-    pristine_git_object: 010007bc7cbbcd457c077740e3fac6d617891b89
+    last_write_checksum: sha1:ea635edba07633bcd81caf2e973d12c2825b3c4d
+    pristine_git_object: 2c4b3d4290163b4c4c2a41ca3ed3973e527fa0ed
   src/meetkai_mka1/models/listrepotagsop.py:
     id: 8ebe9cfa6179
     last_write_checksum: sha1:03d0973f63d074f05b87c76405b0587aa2a6a615
@@ -8606,8 +8606,8 @@ trackedFiles:
     pristine_git_object: 3e38f1a929f7d6b1d6de74604aa87e3d8f010544
   src/meetkai_mka1/repos.py:
     id: e8718a3ccc93
-    last_write_checksum: sha1:5aff8c777d453aa3ec1e9da9989feafa895114ea
-    pristine_git_object: 15ebbbf7826173de4b29084d7de1da4e78dac356
+    last_write_checksum: sha1:c5439bf190bf6aafe9cd428c1fb0e8ee37111d30
+    pristine_git_object: 4848b74bca5679564258ef0b869eff0cb3f2a6d6
   src/meetkai_mka1/resourcepolicies.py:
     id: 73bc5e62fd3f
     last_write_checksum: sha1:92a5af826cba84b56d1876c9f7755861466de78d
@@ -19348,6 +19348,3 @@ examples:
         "200":
           application/json: {"id": "<id>", "object": "eval.run", "suite_id": "<id>", "suite_version": 387730, "suite_version_id": "<id>", "org_id": "<id>", "team_id": "<id>", "status": "completed", "models": ["<value 1>", "<value 2>"], "task_ids": ["<value 1>", "<value 2>", "<value 3>"], "judge_model": "<value>", "embedding_model": "<value>", "generation": {}, "request_counts": {"total": 825877, "completed": 215000, "failed": 884927}, "metrics": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "error": {"key": "<value>", "key1": "<value>"}, "artifact_file_ids": ["<value 1>"], "metadata": {}, "agent_name": "<value>", "agent_version": "<value>", "agent_effort": "<value>", "cost_usd": 9848.34, "tokens": {"input": 285732, "output": 835860, "cached": 978241, "reasoning": 526582}, "created_at": 327051, "started_at": 380810, "completed_at": 407955, "cancelled_at": 942013, "failed_at": 522081}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `sdk.llm.evals.update_run()`: **Added**
