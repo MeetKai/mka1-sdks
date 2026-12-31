@@ -15,6 +15,12 @@ import {
   AgentReasoningConfiguration$outboundSchema,
 } from "./agentreasoningconfiguration.js";
 import {
+  AgentRoutingPolicy,
+  AgentRoutingPolicy$inboundSchema,
+  AgentRoutingPolicy$Outbound,
+  AgentRoutingPolicy$outboundSchema,
+} from "./agentroutingpolicy.js";
+import {
   AgentTextConfiguration,
   AgentTextConfiguration$inboundSchema,
   AgentTextConfiguration$Outbound,
@@ -71,6 +77,10 @@ export type AgentVersion = {
   parallelToolCalls: boolean;
   maxToolCalls: number | null;
   fallbackModels: Array<string>;
+  /**
+   * Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
+   */
+  routingPolicy?: AgentRoutingPolicy | null | undefined;
   text: AgentTextConfiguration | null;
   reasoning: AgentReasoningConfiguration | null;
   metadata: { [k: string]: string };
@@ -175,6 +185,7 @@ export const AgentVersion$inboundSchema: z.ZodType<
     parallel_tool_calls: z.boolean(),
     max_tool_calls: z.nullable(z.number().int()),
     fallback_models: z.array(z.string()),
+    routing_policy: z.nullable(AgentRoutingPolicy$inboundSchema).optional(),
     text: z.nullable(AgentTextConfiguration$inboundSchema),
     reasoning: z.nullable(AgentReasoningConfiguration$inboundSchema),
     metadata: z.record(z.string()),
@@ -191,6 +202,7 @@ export const AgentVersion$inboundSchema: z.ZodType<
       "parallel_tool_calls": "parallelToolCalls",
       "max_tool_calls": "maxToolCalls",
       "fallback_models": "fallbackModels",
+      "routing_policy": "routingPolicy",
       "created_at": "createdAt",
     });
   })
@@ -213,6 +225,7 @@ export type AgentVersion$Outbound = {
   parallel_tool_calls: boolean;
   max_tool_calls: number | null;
   fallback_models: Array<string>;
+  routing_policy?: AgentRoutingPolicy$Outbound | null | undefined;
   text: AgentTextConfiguration$Outbound | null;
   reasoning: AgentReasoningConfiguration$Outbound | null;
   metadata: { [k: string]: string };
@@ -242,6 +255,7 @@ export const AgentVersion$outboundSchema: z.ZodType<
     parallelToolCalls: z.boolean(),
     maxToolCalls: z.nullable(z.number().int()),
     fallbackModels: z.array(z.string()),
+    routingPolicy: z.nullable(AgentRoutingPolicy$outboundSchema).optional(),
     text: z.nullable(AgentTextConfiguration$outboundSchema),
     reasoning: z.nullable(AgentReasoningConfiguration$outboundSchema),
     metadata: z.record(z.string()),
@@ -256,6 +270,7 @@ export const AgentVersion$outboundSchema: z.ZodType<
       parallelToolCalls: "parallel_tool_calls",
       maxToolCalls: "max_tool_calls",
       fallbackModels: "fallback_models",
+      routingPolicy: "routing_policy",
       createdAt: "created_at",
     });
   })

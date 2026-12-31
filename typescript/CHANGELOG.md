@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.75.14 — 2026-12-31
+### Other changes
+* `sdk.agents.listAgents()`: `response.data[].routingPolicy` Added
+* `sdk.agents.createAgent()`:
+  * `request.createAgentRequest.routingPolicy` Added
+  * `response.routingPolicy` Added
+* `sdk.agents.getAgent()`: `response.routingPolicy` Added
+* `sdk.agents.updateAgent()`:
+  * `request.updateAgentRequest.routingPolicy` Added
+  * `response.routingPolicy` Added
+* `sdk.agents.restoreAgent()`: `response.routingPolicy` Added
+* `sdk.agentVersions.listAgentVersions()`: `response.data[].routingPolicy` Added
+* `sdk.agentVersions.getAgentVersion()`: `response.routingPolicy` Added
+* `sdk.agentVersions.rollbackAgentVersion()`: `response.routingPolicy` Added
+
 ## v0.75.13 — 2026-12-31
 ### Other changes
 * `sdk.llm.responses.create()`: `request.responsesCreateRequest.routingPolicy` Added

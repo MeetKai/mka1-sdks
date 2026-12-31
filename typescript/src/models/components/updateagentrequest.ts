@@ -15,6 +15,12 @@ import {
   AgentReasoningConfiguration$outboundSchema,
 } from "./agentreasoningconfiguration.js";
 import {
+  AgentRoutingPolicy,
+  AgentRoutingPolicy$inboundSchema,
+  AgentRoutingPolicy$Outbound,
+  AgentRoutingPolicy$outboundSchema,
+} from "./agentroutingpolicy.js";
+import {
   AgentTextConfiguration,
   AgentTextConfiguration$inboundSchema,
   AgentTextConfiguration$Outbound,
@@ -75,6 +81,10 @@ export type UpdateAgentRequest = {
    */
   fallbackModels?: Array<string> | undefined;
   /**
+   * Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
+   */
+  routingPolicy?: AgentRoutingPolicy | null | undefined;
+  /**
    * Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
    */
   maxConcurrentRuns?: number | null | undefined;
@@ -129,6 +139,7 @@ export const UpdateAgentRequest$inboundSchema: z.ZodType<
     parallel_tool_calls: z.boolean().optional(),
     max_tool_calls: z.nullable(z.number().int()).optional(),
     fallback_models: z.array(z.string()).optional(),
+    routing_policy: z.nullable(AgentRoutingPolicy$inboundSchema).optional(),
     max_concurrent_runs: z.nullable(z.number().int()).optional(),
     concurrency_overflow: UpdateAgentRequestConcurrencyOverflow$inboundSchema
       .optional(),
@@ -142,6 +153,7 @@ export const UpdateAgentRequest$inboundSchema: z.ZodType<
       "parallel_tool_calls": "parallelToolCalls",
       "max_tool_calls": "maxToolCalls",
       "fallback_models": "fallbackModels",
+      "routing_policy": "routingPolicy",
       "max_concurrent_runs": "maxConcurrentRuns",
       "concurrency_overflow": "concurrencyOverflow",
       "computer_owner": "computerOwner",
@@ -159,6 +171,7 @@ export type UpdateAgentRequest$Outbound = {
   parallel_tool_calls?: boolean | undefined;
   max_tool_calls?: number | null | undefined;
   fallback_models?: Array<string> | undefined;
+  routing_policy?: AgentRoutingPolicy$Outbound | null | undefined;
   max_concurrent_runs?: number | null | undefined;
   concurrency_overflow?: string | undefined;
   computer_owner?: string | undefined;
@@ -183,6 +196,7 @@ export const UpdateAgentRequest$outboundSchema: z.ZodType<
     parallelToolCalls: z.boolean().optional(),
     maxToolCalls: z.nullable(z.number().int()).optional(),
     fallbackModels: z.array(z.string()).optional(),
+    routingPolicy: z.nullable(AgentRoutingPolicy$outboundSchema).optional(),
     maxConcurrentRuns: z.nullable(z.number().int()).optional(),
     concurrencyOverflow: UpdateAgentRequestConcurrencyOverflow$outboundSchema
       .optional(),
@@ -197,6 +211,7 @@ export const UpdateAgentRequest$outboundSchema: z.ZodType<
       parallelToolCalls: "parallel_tool_calls",
       maxToolCalls: "max_tool_calls",
       fallbackModels: "fallback_models",
+      routingPolicy: "routing_policy",
       maxConcurrentRuns: "max_concurrent_runs",
       concurrencyOverflow: "concurrency_overflow",
       computerOwner: "computer_owner",
