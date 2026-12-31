@@ -24,7 +24,7 @@ export type ListReposRequest = {
 };
 
 /**
- * The org's repositories.
+ * The team's repositories.
  */
 export type ListReposResponseBody = {
   repos: Array<components.Repo>;
