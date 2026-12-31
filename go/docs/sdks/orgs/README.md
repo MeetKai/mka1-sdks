@@ -12,6 +12,10 @@
 * [RemoveMember](#removemember) - Remove an organization member
 * [ListRoles](#listroles) - List an organization's custom roles
 * [CreateRole](#createrole) - Create a custom role
+* [ListRoleVersions](#listroleversions) - List custom role versions
+* [RestoreRoleVersion](#restoreroleversion) - Restore a custom role version
+* [ListInboundRulesVersions](#listinboundrulesversions) - List inbound IP rule versions
+* [RestoreInboundRulesVersion](#restoreinboundrulesversion) - Restore inbound IP rules
 * [UpdateRole](#updaterole) - Edit a custom role
 * [DeleteRole](#deleterole) - Delete a custom role
 * [SetMemberRoles](#setmemberroles) - Set a member's custom roles
@@ -547,6 +551,261 @@ func main() {
 | apierrors.CreateOrgRoleGoneError            | 410                                         | application/json                            |
 | apierrors.CreateOrgRoleTooManyRequestsError | 429                                         | application/json                            |
 | apierrors.APIError                          | 4XX, 5XX                                    | \*/\*                                       |
+
+## ListRoleVersions
+
+Requires the same permission as reading roles. Returns newest first, including history for deleted roles. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listOrgRoleVersions" method="get" path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}/versions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.ListRoleVersions(ctx, operations.ListOrgRoleVersionsRequest{
+        OrgID: "<id>",
+        RoleID: "<id>",
+    }, operations.ListOrgRoleVersionsSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `request`                                                                                        | [operations.ListOrgRoleVersionsRequest](../../models/operations/listorgroleversionsrequest.md)   | :heavy_check_mark:                                                                               | The request object to use for the request.                                                       |
+| `security`                                                                                       | [operations.ListOrgRoleVersionsSecurity](../../models/operations/listorgroleversionssecurity.md) | :heavy_check_mark:                                                                               | The security requirements to use for the request.                                                |
+| `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.ListOrgRoleVersionsResponse](../../models/operations/listorgroleversionsresponse.md), error**
+
+### Errors
+
+| Error Type                                           | Status Code                                          | Content Type                                         |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| apierrors.ListOrgRoleVersionsBadRequestError         | 400                                                  | application/json                                     |
+| apierrors.ListOrgRoleVersionsUnauthorizedError       | 401                                                  | application/json                                     |
+| apierrors.ListOrgRoleVersionsForbiddenError          | 403                                                  | application/json                                     |
+| apierrors.ListOrgRoleVersionsNotFoundError           | 404                                                  | application/json                                     |
+| apierrors.ListOrgRoleVersionsConflictError           | 409                                                  | application/json                                     |
+| apierrors.ListOrgRoleVersionsGoneError               | 410                                                  | application/json                                     |
+| apierrors.ListOrgRoleVersionsTooManyRequestsError    | 429                                                  | application/json                                     |
+| apierrors.ListOrgRoleVersionsServiceUnavailableError | 503                                                  | application/json                                     |
+| apierrors.APIError                                   | 4XX, 5XX                                             | \*/\*                                                |
+
+## RestoreRoleVersion
+
+Requires the same permission as updating roles. Restores content as a new version and checks current scope permissions, name uniqueness and the role limit. A deleted role is recreated with its original ID. Member assignments do not return.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="restoreOrgRoleVersion" method="post" path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}/versions/{version}/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.RestoreRoleVersion(ctx, operations.RestoreOrgRoleVersionSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", "<id>", "<value>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `security`                                                                                           | [operations.RestoreOrgRoleVersionSecurity](../../models/operations/restoreorgroleversionsecurity.md) | :heavy_check_mark:                                                                                   | The security requirements to use for the request.                                                    |
+| `orgID`                                                                                              | `string`                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `roleID`                                                                                             | `string`                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `version`                                                                                            | `string`                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `xOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
+
+### Response
+
+**[*operations.RestoreOrgRoleVersionResponse](../../models/operations/restoreorgroleversionresponse.md), error**
+
+### Errors
+
+| Error Type                                             | Status Code                                            | Content Type                                           |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| apierrors.RestoreOrgRoleVersionBadRequestError         | 400                                                    | application/json                                       |
+| apierrors.RestoreOrgRoleVersionUnauthorizedError       | 401                                                    | application/json                                       |
+| apierrors.RestoreOrgRoleVersionForbiddenError          | 403                                                    | application/json                                       |
+| apierrors.RestoreOrgRoleVersionNotFoundError           | 404                                                    | application/json                                       |
+| apierrors.RestoreOrgRoleVersionConflictError           | 409                                                    | application/json                                       |
+| apierrors.RestoreOrgRoleVersionGoneError               | 410                                                    | application/json                                       |
+| apierrors.RestoreOrgRoleVersionTooManyRequestsError    | 429                                                    | application/json                                       |
+| apierrors.RestoreOrgRoleVersionServiceUnavailableError | 503                                                    | application/json                                       |
+| apierrors.APIError                                     | 4XX, 5XX                                               | \*/\*                                                  |
+
+## ListInboundRulesVersions
+
+Requires the same permission as reading inbound rules. Returns newest first. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listOrgInboundRulesVersions" method="get" path="/api/v1/authentication/orgs/{orgId}/inbound-rules/versions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.ListInboundRulesVersions(ctx, operations.ListOrgInboundRulesVersionsSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", nil, nil, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                        | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                                            | :heavy_check_mark:                                                                                               | The context to use for the request.                                                                              |
+| `security`                                                                                                       | [operations.ListOrgInboundRulesVersionsSecurity](../../models/operations/listorginboundrulesversionssecurity.md) | :heavy_check_mark:                                                                                               | The security requirements to use for the request.                                                                |
+| `orgID`                                                                                                          | `string`                                                                                                         | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
+| `limit`                                                                                                          | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | N/A                                                                                                              |
+| `offset`                                                                                                         | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | N/A                                                                                                              |
+| `xOnBehalfOf`                                                                                                    | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional external end-user identifier forwarded by the API gateway.                                              |
+| `opts`                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                         | :heavy_minus_sign:                                                                                               | The options for this request.                                                                                    |
+
+### Response
+
+**[*operations.ListOrgInboundRulesVersionsResponse](../../models/operations/listorginboundrulesversionsresponse.md), error**
+
+### Errors
+
+| Error Type                                                   | Status Code                                                  | Content Type                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| apierrors.ListOrgInboundRulesVersionsBadRequestError         | 400                                                          | application/json                                             |
+| apierrors.ListOrgInboundRulesVersionsUnauthorizedError       | 401                                                          | application/json                                             |
+| apierrors.ListOrgInboundRulesVersionsForbiddenError          | 403                                                          | application/json                                             |
+| apierrors.ListOrgInboundRulesVersionsNotFoundError           | 404                                                          | application/json                                             |
+| apierrors.ListOrgInboundRulesVersionsConflictError           | 409                                                          | application/json                                             |
+| apierrors.ListOrgInboundRulesVersionsGoneError               | 410                                                          | application/json                                             |
+| apierrors.ListOrgInboundRulesVersionsTooManyRequestsError    | 429                                                          | application/json                                             |
+| apierrors.ListOrgInboundRulesVersionsServiceUnavailableError | 503                                                          | application/json                                             |
+| apierrors.APIError                                           | 4XX, 5XX                                                     | \*/\*                                                        |
+
+## RestoreInboundRulesVersion
+
+Requires a live browser session, a trusted Origin and the current organization owner or admin role. Any Authorization header is refused. Restores the policy as a new version using the same validation as replacing rules. Enabling is refused when inbound rules are unavailable.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="restoreOrgInboundRulesVersion" method="post" path="/api/v1/authentication/orgs/{orgId}/inbound-rules/versions/{version}/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.RestoreInboundRulesVersion(ctx, operations.RestoreOrgInboundRulesVersionSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", "<value>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                            | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                | :heavy_check_mark:                                                                                                   | The context to use for the request.                                                                                  |
+| `security`                                                                                                           | [operations.RestoreOrgInboundRulesVersionSecurity](../../models/operations/restoreorginboundrulesversionsecurity.md) | :heavy_check_mark:                                                                                                   | The security requirements to use for the request.                                                                    |
+| `orgID`                                                                                                              | `string`                                                                                                             | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `version`                                                                                                            | `string`                                                                                                             | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `xOnBehalfOf`                                                                                                        | `*string`                                                                                                            | :heavy_minus_sign:                                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                                  |
+| `opts`                                                                                                               | [][operations.Option](../../models/operations/option.md)                                                             | :heavy_minus_sign:                                                                                                   | The options for this request.                                                                                        |
+
+### Response
+
+**[*operations.RestoreOrgInboundRulesVersionResponse](../../models/operations/restoreorginboundrulesversionresponse.md), error**
+
+### Errors
+
+| Error Type                                                     | Status Code                                                    | Content Type                                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| apierrors.RestoreOrgInboundRulesVersionBadRequestError         | 400                                                            | application/json                                               |
+| apierrors.RestoreOrgInboundRulesVersionUnauthorizedError       | 401                                                            | application/json                                               |
+| apierrors.RestoreOrgInboundRulesVersionForbiddenError          | 403                                                            | application/json                                               |
+| apierrors.RestoreOrgInboundRulesVersionNotFoundError           | 404                                                            | application/json                                               |
+| apierrors.RestoreOrgInboundRulesVersionConflictError           | 409                                                            | application/json                                               |
+| apierrors.RestoreOrgInboundRulesVersionGoneError               | 410                                                            | application/json                                               |
+| apierrors.RestoreOrgInboundRulesVersionTooManyRequestsError    | 429                                                            | application/json                                               |
+| apierrors.RestoreOrgInboundRulesVersionServiceUnavailableError | 503                                                            | application/json                                               |
+| apierrors.APIError                                             | 4XX, 5XX                                                       | \*/\*                                                          |
 
 ## UpdateRole
 

@@ -384,31 +384,31 @@ func (e *ListBudgetVersionsType) IsExact() bool {
 	return false
 }
 
-type CreatedBy struct {
+type ListBudgetVersionsCreatedBy struct {
 	Type     ListBudgetVersionsType `json:"type"`
 	ID       *string                `json:"id"`
 	APIKeyID *string                `json:"api_key_id"`
 }
 
-func (c *CreatedBy) GetType() ListBudgetVersionsType {
-	if c == nil {
+func (l *ListBudgetVersionsCreatedBy) GetType() ListBudgetVersionsType {
+	if l == nil {
 		return ListBudgetVersionsType("")
 	}
-	return c.Type
+	return l.Type
 }
 
-func (c *CreatedBy) GetID() *string {
-	if c == nil {
+func (l *ListBudgetVersionsCreatedBy) GetID() *string {
+	if l == nil {
 		return nil
 	}
-	return c.ID
+	return l.ID
 }
 
-func (c *CreatedBy) GetAPIKeyID() *string {
-	if c == nil {
+func (l *ListBudgetVersionsCreatedBy) GetAPIKeyID() *string {
+	if l == nil {
 		return nil
 	}
-	return c.APIKeyID
+	return l.APIKeyID
 }
 
 type ListBudgetVersionsData struct {
@@ -419,8 +419,8 @@ type ListBudgetVersionsData struct {
 	Snapshot      *Snapshot                `json:"snapshot"`
 	RestoredFrom  *int64                   `json:"restored_from"`
 	// Who saved the version. Null for a baseline or when the caller cannot manage this budget.
-	CreatedBy *CreatedBy `json:"created_by"`
-	CreatedAt string     `json:"created_at"`
+	CreatedBy *ListBudgetVersionsCreatedBy `json:"created_by"`
+	CreatedAt string                       `json:"created_at"`
 }
 
 func (l *ListBudgetVersionsData) GetID() string {
@@ -465,7 +465,7 @@ func (l *ListBudgetVersionsData) GetRestoredFrom() *int64 {
 	return l.RestoredFrom
 }
 
-func (l *ListBudgetVersionsData) GetCreatedBy() *CreatedBy {
+func (l *ListBudgetVersionsData) GetCreatedBy() *ListBudgetVersionsCreatedBy {
 	if l == nil {
 		return nil
 	}

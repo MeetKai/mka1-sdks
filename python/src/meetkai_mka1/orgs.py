@@ -2317,6 +2317,1252 @@ class Orgs(BaseSDK):
 
         raise errors.SDKDefaultError("Unexpected response received", http_res)
 
+    def list_role_versions(
+        self,
+        *,
+        security: Union[
+            models.ListOrgRoleVersionsSecurity,
+            models.ListOrgRoleVersionsSecurityTypedDict,
+        ],
+        org_id: str,
+        role_id: str,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListOrgRoleVersionsResponse:
+        r"""List custom role versions
+
+        Requires the same permission as reading roles. Returns newest first, including history for deleted roles. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOrgRoleVersionsRequest(
+            org_id=org_id,
+            role_id=role_id,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.ListOrgRoleVersionsSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOrgRoleVersions",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ListOrgRoleVersionsResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsBadRequestErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsUnauthorizedErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsForbiddenErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsNotFoundErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsConflictErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsGoneErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsTooManyRequestsErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsServiceUnavailableErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_role_versions_async(
+        self,
+        *,
+        security: Union[
+            models.ListOrgRoleVersionsSecurity,
+            models.ListOrgRoleVersionsSecurityTypedDict,
+        ],
+        org_id: str,
+        role_id: str,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListOrgRoleVersionsResponse:
+        r"""List custom role versions
+
+        Requires the same permission as reading roles. Returns newest first, including history for deleted roles. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOrgRoleVersionsRequest(
+            org_id=org_id,
+            role_id=role_id,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.ListOrgRoleVersionsSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOrgRoleVersions",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ListOrgRoleVersionsResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsBadRequestErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsUnauthorizedErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsForbiddenErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsNotFoundErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsConflictErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsGoneErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsTooManyRequestsErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRoleVersionsServiceUnavailableErrorData, http_res
+            )
+            raise errors.ListOrgRoleVersionsServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def restore_role_version(
+        self,
+        *,
+        security: Union[
+            models.RestoreOrgRoleVersionSecurity,
+            models.RestoreOrgRoleVersionSecurityTypedDict,
+        ],
+        org_id: str,
+        role_id: str,
+        version: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.RestoreOrgRoleVersionResponse:
+        r"""Restore a custom role version
+
+        Requires the same permission as updating roles. Restores content as a new version and checks current scope permissions, name uniqueness and the role limit. A deleted role is recreated with its original ID. Member assignments do not return.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param version:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.RestoreOrgRoleVersionRequest(
+            org_id=org_id,
+            role_id=role_id,
+            version=version,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}/versions/{version}/restore",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.RestoreOrgRoleVersionSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="restoreOrgRoleVersion",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.RestoreOrgRoleVersionResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionBadRequestErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionUnauthorizedErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionForbiddenErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionNotFoundErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionConflictErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionGoneErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionTooManyRequestsErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionServiceUnavailableErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def restore_role_version_async(
+        self,
+        *,
+        security: Union[
+            models.RestoreOrgRoleVersionSecurity,
+            models.RestoreOrgRoleVersionSecurityTypedDict,
+        ],
+        org_id: str,
+        role_id: str,
+        version: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.RestoreOrgRoleVersionResponse:
+        r"""Restore a custom role version
+
+        Requires the same permission as updating roles. Restores content as a new version and checks current scope permissions, name uniqueness and the role limit. A deleted role is recreated with its original ID. Member assignments do not return.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param version:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.RestoreOrgRoleVersionRequest(
+            org_id=org_id,
+            role_id=role_id,
+            version=version,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}/versions/{version}/restore",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.RestoreOrgRoleVersionSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="restoreOrgRoleVersion",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.RestoreOrgRoleVersionResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionBadRequestErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionUnauthorizedErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionForbiddenErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionNotFoundErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionConflictErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionGoneErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionTooManyRequestsErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgRoleVersionServiceUnavailableErrorData, http_res
+            )
+            raise errors.RestoreOrgRoleVersionServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_inbound_rules_versions(
+        self,
+        *,
+        security: Union[
+            models.ListOrgInboundRulesVersionsSecurity,
+            models.ListOrgInboundRulesVersionsSecurityTypedDict,
+        ],
+        org_id: str,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListOrgInboundRulesVersionsResponse:
+        r"""List inbound IP rule versions
+
+        Requires the same permission as reading inbound rules. Returns newest first. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+
+        :param security:
+        :param org_id:
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOrgInboundRulesVersionsRequest(
+            org_id=org_id,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/inbound-rules/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.ListOrgInboundRulesVersionsSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOrgInboundRulesVersions",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.ListOrgInboundRulesVersionsResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsBadRequestErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsUnauthorizedErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsForbiddenErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsForbiddenError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsNotFoundErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsConflictErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsConflictError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsGoneErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsTooManyRequestsErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsServiceUnavailableErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_inbound_rules_versions_async(
+        self,
+        *,
+        security: Union[
+            models.ListOrgInboundRulesVersionsSecurity,
+            models.ListOrgInboundRulesVersionsSecurityTypedDict,
+        ],
+        org_id: str,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListOrgInboundRulesVersionsResponse:
+        r"""List inbound IP rule versions
+
+        Requires the same permission as reading inbound rules. Returns newest first. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+
+        :param security:
+        :param org_id:
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOrgInboundRulesVersionsRequest(
+            org_id=org_id,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/inbound-rules/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.ListOrgInboundRulesVersionsSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOrgInboundRulesVersions",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.ListOrgInboundRulesVersionsResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsBadRequestErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsUnauthorizedErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsForbiddenErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsForbiddenError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsNotFoundErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsConflictErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsConflictError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsGoneErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsTooManyRequestsErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgInboundRulesVersionsServiceUnavailableErrorData, http_res
+            )
+            raise errors.ListOrgInboundRulesVersionsServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def restore_inbound_rules_version(
+        self,
+        *,
+        security: Union[
+            models.RestoreOrgInboundRulesVersionSecurity,
+            models.RestoreOrgInboundRulesVersionSecurityTypedDict,
+        ],
+        org_id: str,
+        version: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.RestoreOrgInboundRulesVersionResponse:
+        r"""Restore inbound IP rules
+
+        Requires a live browser session, a trusted Origin and the current organization owner or admin role. Any Authorization header is refused. Restores the policy as a new version using the same validation as replacing rules. Enabling is refused when inbound rules are unavailable.
+
+        :param security:
+        :param org_id:
+        :param version:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.RestoreOrgInboundRulesVersionRequest(
+            org_id=org_id,
+            version=version,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/authentication/orgs/{orgId}/inbound-rules/versions/{version}/restore",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.RestoreOrgInboundRulesVersionSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="restoreOrgInboundRulesVersion",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.RestoreOrgInboundRulesVersionResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionBadRequestErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionUnauthorizedErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionForbiddenErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionForbiddenError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionNotFoundErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionConflictErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionConflictError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionGoneErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionTooManyRequestsErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionServiceUnavailableErrorData,
+                http_res,
+            )
+            raise errors.RestoreOrgInboundRulesVersionServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def restore_inbound_rules_version_async(
+        self,
+        *,
+        security: Union[
+            models.RestoreOrgInboundRulesVersionSecurity,
+            models.RestoreOrgInboundRulesVersionSecurityTypedDict,
+        ],
+        org_id: str,
+        version: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.RestoreOrgInboundRulesVersionResponse:
+        r"""Restore inbound IP rules
+
+        Requires a live browser session, a trusted Origin and the current organization owner or admin role. Any Authorization header is refused. Restores the policy as a new version using the same validation as replacing rules. Enabling is refused when inbound rules are unavailable.
+
+        :param security:
+        :param org_id:
+        :param version:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.RestoreOrgInboundRulesVersionRequest(
+            org_id=org_id,
+            version=version,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/authentication/orgs/{orgId}/inbound-rules/versions/{version}/restore",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.RestoreOrgInboundRulesVersionSecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="restoreOrgInboundRulesVersion",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.RestoreOrgInboundRulesVersionResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionBadRequestErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionUnauthorizedErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionForbiddenErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionForbiddenError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionNotFoundErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionConflictErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionConflictError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionGoneErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionTooManyRequestsErrorData, http_res
+            )
+            raise errors.RestoreOrgInboundRulesVersionTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.RestoreOrgInboundRulesVersionServiceUnavailableErrorData,
+                http_res,
+            )
+            raise errors.RestoreOrgInboundRulesVersionServiceUnavailableError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def update_role(
         self,
         *,

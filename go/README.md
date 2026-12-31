@@ -388,6 +388,10 @@ func main() {
 * [RemoveMember](docs/sdks/orgs/README.md#removemember) - Remove an organization member
 * [ListRoles](docs/sdks/orgs/README.md#listroles) - List an organization's custom roles
 * [CreateRole](docs/sdks/orgs/README.md#createrole) - Create a custom role
+* [ListRoleVersions](docs/sdks/orgs/README.md#listroleversions) - List custom role versions
+* [RestoreRoleVersion](docs/sdks/orgs/README.md#restoreroleversion) - Restore a custom role version
+* [ListInboundRulesVersions](docs/sdks/orgs/README.md#listinboundrulesversions) - List inbound IP rule versions
+* [RestoreInboundRulesVersion](docs/sdks/orgs/README.md#restoreinboundrulesversion) - Restore inbound IP rules
 * [UpdateRole](docs/sdks/orgs/README.md#updaterole) - Edit a custom role
 * [DeleteRole](docs/sdks/orgs/README.md#deleterole) - Delete a custom role
 * [SetMemberRoles](docs/sdks/orgs/README.md#setmemberroles) - Set a member's custom roles

@@ -68,7 +68,7 @@ namespace MeetKai.MKA1.Types.Components
         public List<string> DerivedFrom { get; set; } = default!;
 
         [JsonProperty("created_by")]
-        public Types.Components.CreatedBy CreatedBy { get; set; } = default!;
+        public CreatedBy CreatedBy { get; set; } = default!;
 
         [JsonProperty("created_at")]
         public DateTime CreatedAt { get; set; } = default!;

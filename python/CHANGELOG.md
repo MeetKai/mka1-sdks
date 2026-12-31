@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.31.9 — 2026-12-31
+### Other changes
+* `sdk.auth.orgs.list_role_versions()`: Added
+* `sdk.auth.orgs.restore_role_version()`: Added
+* `sdk.auth.orgs.list_inbound_rules_versions()`: Added
+* `sdk.auth.orgs.restore_inbound_rules_version()`: Added
+
 ## v0.31.8 — 2026-12-31
 ### Other changes
 * `sdk.budgets.list_versions()`: Added

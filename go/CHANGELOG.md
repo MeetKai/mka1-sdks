@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.20.9 — 2026-12-31
+### Other changes
+* `Sdk.Auth.Orgs.ListRoleVersions()`: Added
+* `Sdk.Auth.Orgs.RestoreRoleVersion()`: Added
+* `Sdk.Auth.Orgs.ListInboundRulesVersions()`: Added
+* `Sdk.Auth.Orgs.RestoreInboundRulesVersion()`: Added
+
 ## v0.20.8 — 2026-12-31
 ### Other changes
 * `Sdk.Budgets.ListVersions()`: Added

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: ea63e586a21b0fe573f77490cfacbb47
+  docChecksum: edaf91b87737d11de8e572d2925530f3
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.31.8
-  configChecksum: a70e40fdcfd1f42df4dd1634fa28d840
+  releaseVersion: 0.31.9
+  configChecksum: 2d7b74b14974209ac436e0160fcc8ba9
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: f4a87870-4fb6-4e53-81ce-984135198080
-  pristine_commit_hash: 4c519d47cbf07443fb888dc602d74aa6a52f7eb4
-  pristine_tree_hash: ec617e86ef5731164d49a974fab97439ca050a25
+  generation_id: 1225a232-5ca2-4138-881e-d3cbc4788e47
+  pristine_commit_hash: f0672d50f5ba9650047af788f4d378c1829bfdd4
+  pristine_tree_hash: d5e6a5b7870830a1056b2267568c63629e685182
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:49e1585e5068307000a6c93ce7411e53bf7912a7
-    pristine_git_object: 2e7a7d3ffd3e3393c8902b49dbb4211b3ea01824
+    last_write_checksum: sha1:bf28cd46a39866e8d64bacb901db1a971c3acf9d
+    pristine_git_object: 3d72f09e31199230be8b867413ec1e3f4d1313d2
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:34d043dfde47d00f9ebc2560b8ab8d7998318c71
-    pristine_git_object: c45e2ad8b339da611443794213989dc228b29e4e
+    last_write_checksum: sha1:a90007d158dfbfd19af34eb79299309ca08cb0c2
+    pristine_git_object: 71f98d421ca1e8bb0ea71d05af487fc34c492229
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -230,8 +230,8 @@ trackedFiles:
     pristine_git_object: 8f9d3c164438acb76891fe7406100c4cf0529eef
   src/meetkai_mka1/errors/__init__.py:
     id: 1dbc3dd68f9b
-    last_write_checksum: sha1:7418ec7c5d7498b577edb8fdcc491ae722e61a94
-    pristine_git_object: e809e4395004f190a4ee2dffabe93f97665604ae
+    last_write_checksum: sha1:1dd8c90d108ea6eff3e9f583576cc44dd67dcb1a
+    pristine_git_object: b300ef2b82544b43a0864f45724b7d66d4d93d7e
   src/meetkai_mka1/errors/acceptclusterinviteop.py:
     id: 211a2fbcc3d1
     last_write_checksum: sha1:e8d9511d367286dc0496197da444b4fa1b455301
@@ -540,6 +540,10 @@ trackedFiles:
     id: 3706450484ff
     last_write_checksum: sha1:e8f9b715d8b4211c5507c92a7bae05dd11ffeed4
     pristine_git_object: c3e9e8d5a504f834ce088319e1a3996aa76874bc
+  src/meetkai_mka1/errors/listorginboundrulesversionsop.py:
+    id: 3d4f46d8e878
+    last_write_checksum: sha1:e33c97a647c5641bb8120a1f8994e869ba6a1247
+    pristine_git_object: 11229ecbaf856dcd23a54685b8762369c6ac15f2
   src/meetkai_mka1/errors/listorgmembersop.py:
     id: 488080a32c22
     last_write_checksum: sha1:4d8558306cbf1db2dcb6a97cdc096c05bc1e33b4
@@ -548,6 +552,10 @@ trackedFiles:
     id: 63a9bce68ea3
     last_write_checksum: sha1:c4b78ce02f9dd27a70830eacc650301f1db7a3d8
     pristine_git_object: 4ca65bb097aba66eada2218805de37aca9c7d445
+  src/meetkai_mka1/errors/listorgroleversionsop.py:
+    id: ed17a662c61a
+    last_write_checksum: sha1:e2ab57a7942dc425d86bcbf6ff924f4a123c0f1c
+    pristine_git_object: 5a09ec5f043eb80c23338bfdfcf235d951fcf2e2
   src/meetkai_mka1/errors/listownerkeyrecoveriesop.py:
     id: 97b1b6359daa
     last_write_checksum: sha1:ff3ef8108e24b1db13d78e44931a49c6df834afa
@@ -640,6 +648,14 @@ trackedFiles:
     id: af3e16dd274b
     last_write_checksum: sha1:3349bb93c8b3eca8d845aff4b2df6c5bbbe9e5e1
     pristine_git_object: c08ebc0e2284eecb0de2c4fcff997448c758c441
+  src/meetkai_mka1/errors/restoreorginboundrulesversionop.py:
+    id: 8422fa2417f2
+    last_write_checksum: sha1:c9c0e256c81592eccb38d19beb17583061f442ca
+    pristine_git_object: cc6b727e5c463f021a5a4fe53dad7b67424756c8
+  src/meetkai_mka1/errors/restoreorgroleversionop.py:
+    id: f44819b797f2
+    last_write_checksum: sha1:5327f3cc59357a27f64df87fd42a14e1163e408d
+    pristine_git_object: 431c2278a0e7b5a3c84748fabd381c5410192725
   src/meetkai_mka1/errors/revokeclusterinviteop.py:
     id: 62103c947fa8
     last_write_checksum: sha1:dc1adcd9e5c19ddc907b722ed8eea57d2c0d07c3
@@ -902,8 +918,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:c1a261a0015a22f6a66bc55a18f3bc6eeea5c865
-    pristine_git_object: 4c179d493b158eff4c3ced7540292cb7bf016e95
+    last_write_checksum: sha1:24a1df729a1e25c9188fbb14737c953c4be7fb4c
+    pristine_git_object: d58db22959eddbfa0ac3c288abbf52a1f66d047c
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -5328,6 +5344,10 @@ trackedFiles:
     id: d86b459b6955
     last_write_checksum: sha1:3ed63b4084951b98eef399d123000fea4ce5417a
     pristine_git_object: 6cf5e51c31322e57ac7798b38743be8ceb78f30d
+  src/meetkai_mka1/models/listorginboundrulesversionsop.py:
+    id: 4c32a90e0a1b
+    last_write_checksum: sha1:ec78b379a6da756788832b44051b956904a5a5c0
+    pristine_git_object: cab7e14613c4ffc2f76138ef9b2a091fe0b2ade8
   src/meetkai_mka1/models/listorgmembersop.py:
     id: 0c1467ecffe4
     last_write_checksum: sha1:87520f056a3d141a7182d2e3469959345495d20a
@@ -5344,6 +5364,10 @@ trackedFiles:
     id: af9f6f469b5f
     last_write_checksum: sha1:95211c678387a49c24d9cdab9134e1999b701dd0
     pristine_git_object: 06dbec3f2ee1c269801e437f67b954d7ed89a757
+  src/meetkai_mka1/models/listorgroleversionsop.py:
+    id: eef2d7bb2a69
+    last_write_checksum: sha1:0fe4137904ff9948456361475d7510d62c49ac87
+    pristine_git_object: 83ffd477a86cac226b86070926c557736d39294c
   src/meetkai_mka1/models/listownerkeyrecoveriesop.py:
     id: 263a4893ded6
     last_write_checksum: sha1:ca5fe72ece21042710f9430fb3cda4fbb397bb97
@@ -5956,6 +5980,14 @@ trackedFiles:
     id: faa0b8dce54f
     last_write_checksum: sha1:9b48d6d2a47d531b5a07a69d5b10beef3b43c037
     pristine_git_object: f9754a89761af3d91b0d0e8bf0a91897ed6fdd7b
+  src/meetkai_mka1/models/orginboundrulessnapshot.py:
+    id: 6c9e4244c791
+    last_write_checksum: sha1:0ea043a28716b3630ba4e4f080f42a92379e783a
+    pristine_git_object: 20b1028c44b0002fed9077a1f9b9964379e2db5f
+  src/meetkai_mka1/models/orgrolesnapshot.py:
+    id: 2397697a3882
+    last_write_checksum: sha1:6c8748b32b42d9b419a13e6d73a4e1d5aece271e
+    pristine_git_object: 260589eabb168c6e4caf67ad74f0750fb95951e6
   src/meetkai_mka1/models/otherchunkingstrategy.py:
     id: 17acd0bcda14
     last_write_checksum: sha1:0490f4b402503242a2f5a199726874172aefb9bb
@@ -6888,6 +6920,14 @@ trackedFiles:
     id: 4b30a29fdc34
     last_write_checksum: sha1:fa94aa591d55f64bac6d9bf22b0ac77930ab0678
     pristine_git_object: ef5f935b876ae2f93eb94e6c7ce134c8c3fa886a
+  src/meetkai_mka1/models/restoreorginboundrulesversionop.py:
+    id: b3fef3184c9c
+    last_write_checksum: sha1:723d3718c4cbc7e51580e17fc6a5476fbad7525f
+    pristine_git_object: 9fefaca54d660199e60e889ef5cb755593ae7324
+  src/meetkai_mka1/models/restoreorgroleversionop.py:
+    id: d620390379eb
+    last_write_checksum: sha1:24f26593057f4e7f36a144a0bf28684d3a423d85
+    pristine_git_object: 6c86735166514f7c2b4bbb11f84638a933910d3f
   src/meetkai_mka1/models/resumeagentruntoolapprovalop.py:
     id: 6681f521d8b8
     last_write_checksum: sha1:65f1ddca4af31cd02fb47092e448f93fbf12f721
@@ -8490,8 +8530,8 @@ trackedFiles:
     pristine_git_object: 91d04c106f87c72c8cec2abf3f2284e2894cd79e
   src/meetkai_mka1/orgs.py:
     id: e85a2882e8f1
-    last_write_checksum: sha1:3ad6afbdad0ae1a4e09832c91ebd34e5980bf15c
-    pristine_git_object: 52d71509365b8b97f2591ae45d11e86606398850
+    last_write_checksum: sha1:76f6cb880f5621560b29a5a54c21b06051289abb
+    pristine_git_object: 69183aaec83af92b2a33518cab00d8db7b31bfd5
   src/meetkai_mka1/privacyrequests.py:
     id: 741bde53e601
     last_write_checksum: sha1:c33dff1292dfbdb42af1908e5a2897526dab4db4
@@ -19077,25 +19117,110 @@ examples:
       responses:
         "200":
           application/json: {"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "weekly", "limit": 9348.76, "thresholds": [{"pct": 115091, "action": "alert"}], "alert_webhook_url": "https://creamy-chainstay.org/", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 9930.44, "limit": 7834.72, "pct": 891349, "status": "blocked"}}
+  listOrgRoleVersions:
+    speakeasy-default-list-org-role-versions:
+      parameters:
+        path:
+          orgId: "<id>"
+          roleId: "<id>"
+      responses:
+        "200":
+          application/json: {"versions": [{"version": 2, "action": "updated", "changedFields": ["name"], "snapshot": {"name": "Support", "scopes": ["read:files"]}, "restoredFrom": null, "createdBy": {"type": "user", "id": "user_123", "apiKeyId": null}, "createdAt": "2026-12-21T10:00:00Z"}], "total": 2}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+        "503":
+          application/json: {"message": "<value>"}
+  restoreOrgRoleVersion:
+    speakeasy-default-restore-org-role-version:
+      parameters:
+        path:
+          orgId: "<id>"
+          roleId: "<id>"
+          version: "<value>"
+      responses:
+        "200":
+          application/json: {"role": {"id": "role_123", "organizationId": "org_123", "name": "Support", "scopes": ["read:files"], "createdAt": "2026-12-21T10:00:00Z", "updatedAt": "2026-12-21T11:00:00Z"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+        "503":
+          application/json: {"message": "<value>"}
+  listOrgInboundRulesVersions:
+    speakeasy-default-list-org-inbound-rules-versions:
+      parameters:
+        path:
+          orgId: "<id>"
+      responses:
+        "200":
+          application/json: {"versions": [{"version": 2, "action": "updated", "changedFields": ["rules"], "snapshot": {"enabled": false, "rules": [{"cidr": "192.0.2.0/24", "description": "Office"}]}, "restoredFrom": null, "createdBy": {"type": "user", "id": "user_123", "apiKeyId": null}, "createdAt": "2026-12-21T10:00:00Z"}], "total": 2}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+        "503":
+          application/json: {"message": "<value>"}
+  restoreOrgInboundRulesVersion:
+    speakeasy-default-restore-org-inbound-rules-version:
+      parameters:
+        path:
+          orgId: "<id>"
+          version: "<value>"
+      responses:
+        "200":
+          application/json: {"id": "org_123", "available": true, "enabled": false, "rules": [], "updatedAt": "2026-12-21T11:00:00Z"}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+        "503":
+          application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Python SDK Changes:
-  * `sdk.budgets.list_versions()`: **Added**
-  * `sdk.budgets.restore_version()`: **Added**
-  * `sdk.budgets.list()`:  `response.data[]` **Changed**
-  * `sdk.budgets.get_org()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_org()`:  `response` **Changed**
-  * `sdk.budgets.get_api_key()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_api_key()`:  `response` **Changed**
-  * `sdk.budgets.get_user()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_user()`:  `response` **Changed**
-  * `sdk.budgets.get_team()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_team()`:  `response` **Changed**
-  * `sdk.budgets.get_external_user()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_external_user()`:  `response` **Changed**
-  * `sdk.budgets.get_user_default()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_user_default()`:  `response` **Changed**
-  * `sdk.budgets.get_team_default()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_team_default()`:  `response` **Changed**
-  * `sdk.budgets.get_external_user_default()`:  `response.data[]` **Changed**
-  * `sdk.budgets.set_external_user_default()`:  `response` **Changed**
+  * `sdk.auth.orgs.list_role_versions()`: **Added**
+  * `sdk.auth.orgs.restore_role_version()`: **Added**
+  * `sdk.auth.orgs.list_inbound_rules_versions()`: **Added**
+  * `sdk.auth.orgs.restore_inbound_rules_version()`: **Added**

@@ -38,7 +38,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// Who saved the version. Null for a baseline or when the caller cannot manage this budget.
         /// </summary>
         [JsonProperty("created_by", NullValueHandling = NullValueHandling.Include)]
-        public Types.Requests.CreatedBy? CreatedBy { get; set; }
+        public ListBudgetVersionsCreatedBy? CreatedBy { get; set; }
 
         [JsonProperty("created_at")]
         public string CreatedAt { get; set; } = default!;

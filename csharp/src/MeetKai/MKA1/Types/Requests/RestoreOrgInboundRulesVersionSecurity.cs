@@ -9,19 +9,11 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Requests
 {
-    using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
-    using Newtonsoft.Json;
 
-    public class CreatedBy
+    public class RestoreOrgInboundRulesVersionSecurity
     {
-        [JsonProperty("type")]
-        public ListBudgetVersionsType Type { get; set; } = default!;
-
-        [JsonProperty("id", NullValueHandling = NullValueHandling.Include)]
-        public string? Id { get; set; }
-
-        [JsonProperty("api_key_id", NullValueHandling = NullValueHandling.Include)]
-        public string? ApiKeyId { get; set; }
+        [SpeakeasyMetadata("security:scheme=true,type=apiKey,subType=cookie,name=__Secure-mka1-auth-v2.session_token")]
+        public string SessionCookie { get; set; } = default!;
     }
 }
