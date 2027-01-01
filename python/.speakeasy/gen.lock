@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 2e31eab7c97abbaf44ca3cc22f259f80
+  docChecksum: 07935392a287fc28c2766246a18f3124
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.31.23
-  configChecksum: d9fbd602e040118310727972e1d137c8
+  releaseVersion: 0.31.24
+  configChecksum: db530e10b933f5bc8e66c621096447f1
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 82fa49c7-7056-4a4f-b20e-50308d62a469
-  pristine_commit_hash: d9087f21bccdf9d2bec5f595486a8c1c3c55d98b
-  pristine_tree_hash: 649c2d721efb214a861bdc947244fe5f68ffe104
+  generation_id: b9d940fb-1064-476e-b183-4b60f3dd7947
+  pristine_commit_hash: a4a0d39a78ee040e99e3b871becf56a7888892c5
+  pristine_tree_hash: 0db140a0289e5b3f30a9582c6c7f99f476d7ee1f
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:01452b2e2225c99ec34a2073a0750b27b0fbdc0e
-    pristine_git_object: 5543e8e08cbe58df5ac04478ebc0f07be4dcc51f
+    last_write_checksum: sha1:dff1df32ddfa8766004dbf0442a6ab80d47e1f4d
+    pristine_git_object: ece267bab145a4c53f4e0963bed667319a0d96f4
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:cb801210a4d727e187c2c72a7131cb59c9a655d1
-    pristine_git_object: 778ac1218da377d6732425aee2c19c26df66b608
+    last_write_checksum: sha1:e894f585c4b880096a350eaea1407548ba0d99d1
+    pristine_git_object: b659f9b4efa16ff9266d8ce4732f30bf0bda6441
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -1458,8 +1458,8 @@ trackedFiles:
     pristine_git_object: 4728778e523e4498e7f30b9862505cc620627514
   src/meetkai_mka1/models/banwordsguardrail.py:
     id: 96645b90555f
-    last_write_checksum: sha1:2a98ba28943bafbfea8565cdff28839ca7c575b3
-    pristine_git_object: 545b4e6d07df6ed464b71b4b60ef35af7f311800
+    last_write_checksum: sha1:127af4b6804b4904861476e6a057455ac2001443
+    pristine_git_object: ed8fbe7eb0728e9ca6b496df94d347d5b2801efc
   src/meetkai_mka1/models/basicorganization.py:
     id: 60ca0d098efd
     last_write_checksum: sha1:c213b644f76521f9eec8adec8b05a1d132d372bf
@@ -1642,8 +1642,8 @@ trackedFiles:
     pristine_git_object: cd3f4f065d967b875b0e31e69bde7a0aa69ef7be
   src/meetkai_mka1/models/classifierguardrail.py:
     id: 7c17ae969b39
-    last_write_checksum: sha1:295f38c10dc825e442927b1c42c8ca713d2abb3a
-    pristine_git_object: 22104e2b0b6ca872072fa17a0483232d858e837d
+    last_write_checksum: sha1:dc0f51bf54e7d8372dd8076acb77e329d8d8d7b6
+    pristine_git_object: 2d72d14023323a0149a5389cb614cd72fd9f44c7
   src/meetkai_mka1/models/classifygroupby.py:
     id: a5ca0fb8c73a
     last_write_checksum: sha1:4460ce3bf8aeb63266650b9bad7a7b365348f8f1
@@ -1686,8 +1686,8 @@ trackedFiles:
     pristine_git_object: dc1af9c92430c9cbc7d9365d47e8806e01a6f9df
   src/meetkai_mka1/models/clusterdefaultrulesummary.py:
     id: d66d5b387c5f
-    last_write_checksum: sha1:e0a483b0b7840506cadba08bcbe5ff370548610e
-    pristine_git_object: c8866d51f9a98094372e8a2c4605746456561b39
+    last_write_checksum: sha1:06f8d4b70a54e627a646201c07ca6ea00f58b359
+    pristine_git_object: 862fbb24a6444ffe07bd38b2658f7feb0f7936c4
   src/meetkai_mka1/models/clusterinviteseedbudget.py:
     id: f60b620443ab
     last_write_checksum: sha1:058a73d0118f12b915f2a4797acd0573a7051e78
@@ -4698,8 +4698,8 @@ trackedFiles:
     pristine_git_object: bc2bdfaff0e5b7840b93c2c859de5cd5a3de1363
   src/meetkai_mka1/models/groundednessguardrail.py:
     id: 2ac0a189129d
-    last_write_checksum: sha1:ea015c48d524373713ecf69970f3cd0f1fa9b810
-    pristine_git_object: 0d050854070e30949969ea12ffc313d86fe5b5b9
+    last_write_checksum: sha1:e16090c4e51e81f910bb81c459d13ce85660f874
+    pristine_git_object: 1831eaa26224a430a81fa9b8c6301f9218494b7b
   src/meetkai_mka1/models/groundednesssource_union.py:
     id: dd9caad910eb
     last_write_checksum: sha1:fc8cf139d91311005762bb81ac4e862fab767359
@@ -4962,8 +4962,8 @@ trackedFiles:
     pristine_git_object: 0199c19262760cbbccb8fc618b7a40ecca4c73fa
   src/meetkai_mka1/models/leakageguardrail.py:
     id: cf5ae53f5547
-    last_write_checksum: sha1:691808e6d8e79bf9706b9aa36c0aabac123a2f2f
-    pristine_git_object: bc40c3c4e8bd919b24946fbe32e815cd3bace357
+    last_write_checksum: sha1:15b638f676cd4e8e1086884b1f34044b73c9f68f
+    pristine_git_object: e63484db88c60e624c719aa22cb952535071d3a5
   src/meetkai_mka1/models/ledgerchainverification.py:
     id: 5568d9989dc1
     last_write_checksum: sha1:4c48e31450ba1c49d597213bb8316e38f15380f9
@@ -6154,8 +6154,8 @@ trackedFiles:
     pristine_git_object: bf24124682e95a76015d0b371bba380f4741d5b5
   src/meetkai_mka1/models/piiguardrail.py:
     id: 13d73135e39e
-    last_write_checksum: sha1:9fa7aaedbada13208a46d2a6dcde267452418a9c
-    pristine_git_object: 591276c5d227c42f7369a18e1bbd7f214ea6dd2d
+    last_write_checksum: sha1:e8405225a1858c3d11633d7ed58e013f27afeca7
+    pristine_git_object: e725e8a05c503cfd277995c914846b6cea253533
   src/meetkai_mka1/models/piimarket.py:
     id: 29d2824456f9
     last_write_checksum: sha1:330b1b3a438782c42997d6d36f5ff73d740ca4c2
@@ -6218,8 +6218,8 @@ trackedFiles:
     pristine_git_object: e4e3a778dee70664b91d41024989b188f1c9cabd
   src/meetkai_mka1/models/promptinjectionguardrail.py:
     id: 9e2b255eaed4
-    last_write_checksum: sha1:101b732c7179c1193217c096b9be0f47479f59b2
-    pristine_git_object: c42d5c459abadc78c6ed9f9ad0aae423022a3595
+    last_write_checksum: sha1:52acb750d6666e236097ac106909f2043574e663
+    pristine_git_object: 3c9e4da7cc6ec38f812aa58249bff03a80cc49bc
   src/meetkai_mka1/models/prompttemplate.py:
     id: dea2beeedcb8
     last_write_checksum: sha1:ba783caf082d17a80205e8499fd94ca728e92c22
@@ -19472,7 +19472,4 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `sdk.audit.export_cases()`:  `response.[].harm_categories` **Added**
-  * `sdk.audit.export_case()`:  `response.safety_review.harm_categories` **Added**
+releaseNotes: "## Python SDK Changes:\n* `sdk.guardrails.get_guardrails()`:  `response` **Changed**\n* `sdk.guardrails.update_guardrails()`: \n  *  `request.guardrails[]` **Changed**\n  *  `response.guardrails[]` **Changed**\n* `sdk.guardrails.list_guardrails_policies()`:  `response` **Changed**\n* `sdk.guardrails.get_cluster_default_guardrails()`:  `response.guardrails[]` **Changed**\n* `sdk.guardrails.update_cluster_default_guardrails()`: \n  *  `request.guardrails[]` **Changed**\n  *  `response.guardrails[]` **Changed**\n* `sdk.guardrails.reset_cluster_default_guardrails()`:  `response.guardrails[]` **Changed**\n* `sdk.guardrails.get_guardrails_resource_policy()`:  `response.policy.guardrails[]` **Changed**\n* `sdk.guardrails.update_guardrails_resource_policy()`: \n  *  `request.guardrails[]` **Changed**\n  *  `response.policy.guardrails[]` **Changed**\n"

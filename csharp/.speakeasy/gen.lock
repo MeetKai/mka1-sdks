@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: bb5bab48c952b908c5ed11bdbfd0b00f
+  docChecksum: dabcf90c992af9d5d242b3779842ebe8
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.34.23
-  configChecksum: 10e49552b1ef71a2d7e4b1730dda51a0
+  releaseVersion: 0.34.24
+  configChecksum: 9e31396109084e71c69fac1f52e2b39f
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 9e199023-715c-497c-92f0-a5b8acca8cc7
-  pristine_commit_hash: 53b1f4e38f4955d0f2959d46b9a2a94d6ab268c1
-  pristine_tree_hash: 8dc3133182b16a240e4a9051591ea90d392d1031
+  generation_id: 88bd6314-159c-44c8-b344-2fdcf47a1442
+  pristine_commit_hash: 4300781062a97d1bf8936842919558505a5e6974
+  pristine_tree_hash: 7595dfb87f2aa3bf57d60aadddb38f70c6c17133
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -298,8 +298,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:5a8c73f5ee49294af4e88339566dcd62b0f36aa6
-    pristine_git_object: 12d2d946c1e43f3f0162a4c5e55cfc8b34d5b0b3
+    last_write_checksum: sha1:6f0086b88d973d4f6d55d39abef1f27d7f1c8a45
+    pristine_git_object: a7c88b9e79f1b48b29eb2e76ee506887309e3588
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -370,8 +370,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:50d6541b2751470043e85434b6f1137969b1eca7
-    pristine_git_object: 65fdaf27317b611f7ea7f02b46d47e5f05fdd271
+    last_write_checksum: sha1:0e98a75a3b5c864a86916f1feef4d6bd9ec44fa2
+    pristine_git_object: 594676cd25e231c6248cb00e47bfdd7f406edc68
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -1446,8 +1446,8 @@ trackedFiles:
     pristine_git_object: ba28ed4b0a5e744da65437981cdf957753b29519
   src/MeetKai/MKA1/Types/Components/BanWordsGuardrail.cs:
     id: f61df2f55a90
-    last_write_checksum: sha1:5e2d059280936e912cf9072d32c02559dc266572
-    pristine_git_object: 4dfa1e84723e3b3e908d12b367088fb1116365a3
+    last_write_checksum: sha1:e75368178c1bbe82bb81301f8fbb337483de8bee
+    pristine_git_object: 9235bfe5c1eaa2b4eb8344492c4f6bfa75f736de
   src/MeetKai/MKA1/Types/Components/BanWordsGuardrailOutputTiming.cs:
     id: 850e68a94de8
     last_write_checksum: sha1:a4f5db0a8903cb23a776aa2b22bc80d5ca75dfcc
@@ -1666,8 +1666,8 @@ trackedFiles:
     pristine_git_object: c0aed7feccf7f561d8b06e3481283d53e0d38ecf
   src/MeetKai/MKA1/Types/Components/ClassifierGuardrail.cs:
     id: d94ceaa84889
-    last_write_checksum: sha1:f898ae9b2221464e9e23654362264d05d2a17611
-    pristine_git_object: f97184972464f42c7e1a3a8d7f5072dae4dfc58a
+    last_write_checksum: sha1:caa94bbb57a07e8444263ce95789d00affb06e2b
+    pristine_git_object: 8aecc959755fe6586ed03b27ddc47225c2164995
   src/MeetKai/MKA1/Types/Components/ClassifierGuardrailOutputTiming.cs:
     id: 475993d60e15
     last_write_checksum: sha1:72e8a7a470a57a891fae90bbcdb248ca91d56086
@@ -1698,8 +1698,8 @@ trackedFiles:
     pristine_git_object: 11ebb5dd858e2e000152b27293a821ce1b381eab
   src/MeetKai/MKA1/Types/Components/ClusterDefaultRuleSummary.cs:
     id: 33d5c7c8e892
-    last_write_checksum: sha1:897ce7ac931f96e28c630f387b8a6a6dcbaae8f3
-    pristine_git_object: 9f97be5a9778b5c5112c38fd61e75a25c532be2c
+    last_write_checksum: sha1:3b8ba73dc116c6725a53b429e727384c5366c161
+    pristine_git_object: 63271c8fc5b3b3c37d2904f1136bb56b4fb0b066
   src/MeetKai/MKA1/Types/Components/ClusterDefaultRuleSummaryOutputTiming.cs:
     id: e040cd5f35b6
     last_write_checksum: sha1:0db9ffd43c36a936d253de4611621b4a91cb4b9b
@@ -4306,8 +4306,8 @@ trackedFiles:
     pristine_git_object: 8f9b98c1bdf72cc3f1c6c7244921bdb59fdf96c9
   src/MeetKai/MKA1/Types/Components/GroundednessGuardrail.cs:
     id: 0a569a5f6edb
-    last_write_checksum: sha1:1c427637e2edf6f8dadc87473c62acc3f1df645d
-    pristine_git_object: 5e95609f59dfe17cd97010fa926de42072d567b8
+    last_write_checksum: sha1:894da5899b81aa00fa9702ef388009a28b94ebb6
+    pristine_git_object: eeca61c5c5985422f2f841b182c69d0dad1998e2
   src/MeetKai/MKA1/Types/Components/GroundednessSource1.cs:
     id: 3d6f310cf7da
     last_write_checksum: sha1:3433e84ccf7b13f4509d4dc1e63e7fd98bc437ee
@@ -4782,8 +4782,8 @@ trackedFiles:
     pristine_git_object: 0f18e7abda5d50df72439890c9124ef83a0a17d9
   src/MeetKai/MKA1/Types/Components/LeakageGuardrail.cs:
     id: 3fbd6e286714
-    last_write_checksum: sha1:3066f3a98823389b0e21a81388b0f385ca2adffc
-    pristine_git_object: ef8694480f2a2d101075c4feb11331596a83ecd6
+    last_write_checksum: sha1:486dd91b993d6b482f449e52bd243b71b87672fe
+    pristine_git_object: 8dedad90d23e348c98f6de7de1c3b245d29da712
   src/MeetKai/MKA1/Types/Components/LeakageGuardrailOutputTiming.cs:
     id: 76271493bf78
     last_write_checksum: sha1:9fd3977908977a415d25294a006924f952eb6822
@@ -5850,8 +5850,8 @@ trackedFiles:
     pristine_git_object: 0f21afbace57809230320270b8603eb4c2b06ee7
   src/MeetKai/MKA1/Types/Components/PiiGuardrail.cs:
     id: eef53cf4a76a
-    last_write_checksum: sha1:c908cf4c7496a72caad46e5c1e94bceb3da36725
-    pristine_git_object: be056ac84c5d0f97d3f7ecbfabab926b3ccc904e
+    last_write_checksum: sha1:4bafe40a653df117a500c457d7efcef4b964d9ca
+    pristine_git_object: 44eb456b6f1d9145519422154482afdb42c03332
   src/MeetKai/MKA1/Types/Components/PiiGuardrailOutputTiming.cs:
     id: ec86cab3cd47
     last_write_checksum: sha1:676a0cd5108dfb3ebc0cb5913cc57d5b001fd3ca
@@ -5930,8 +5930,8 @@ trackedFiles:
     pristine_git_object: 4e791f2729183efd36de25c5a19448489b432086
   src/MeetKai/MKA1/Types/Components/PromptInjectionGuardrail.cs:
     id: 10962a7785aa
-    last_write_checksum: sha1:5e2720253da515a4ac746ea19018bcabc6775fc6
-    pristine_git_object: f2766729ff2262455462b757a2a594472a54689f
+    last_write_checksum: sha1:cd8688d3010aad9d66e58583d9973a29392f69ee
+    pristine_git_object: 9915ec86e914d827d2f8b36a0978914733e1d303
   src/MeetKai/MKA1/Types/Components/PromptInjectionGuardrailOutputTiming.cs:
     id: 74c2c2f9f680
     last_write_checksum: sha1:802a63cf46536e4a360cc5bb2d793ad8359eaf99
@@ -23286,8 +23286,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:78e3e4c5586638b588934de195de80e835cb8103
-    pristine_git_object: a8386af16f860592a318ecd3e6d0081bdf3b034f
+    last_write_checksum: sha1:357d63a51966f210979907d337b2234b369dee2b
+    pristine_git_object: 816e35401b935f915e6a9fd799d8ec9bd6adf677
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -33980,7 +33980,4 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Csharp SDK Changes:
-  * `Sdk.Audit.ExportCases()`:  `response.[].HarmCategories` **Added**
-  * `Sdk.Audit.ExportCase()`:  `response.safetyReview.HarmCategories` **Added**
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Guardrails.GetGuardrails()`:  `response` **Changed**\n* `Sdk.Guardrails.UpdateGuardrails()`: \n  *  `request.body.Guardrails[]` **Changed**\n  *  `response.guardrails[]` **Changed**\n* `Sdk.Guardrails.ListGuardrailsPolicies()`:  `response` **Changed**\n* `Sdk.Guardrails.GetClusterDefaultGuardrails()`:  `response.guardrails[]` **Changed**\n* `Sdk.Guardrails.UpdateClusterDefaultGuardrails()`: \n  *  `request.Guardrails[]` **Changed**\n  *  `response.guardrails[]` **Changed**\n* `Sdk.Guardrails.ResetClusterDefaultGuardrails()`:  `response.guardrails[]` **Changed**\n* `Sdk.Guardrails.GetGuardrailsResourcePolicy()`:  `response.policy.Guardrails[]` **Changed**\n* `Sdk.Guardrails.UpdateGuardrailsResourcePolicy()`: \n  *  `request.Guardrails[]` **Changed**\n  *  `response.policy.Guardrails[]` **Changed**\n"

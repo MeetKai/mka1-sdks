@@ -32,6 +32,12 @@ namespace MeetKai.MKA1.Types.Components
         public bool CheckOutput { get; } = true;
 
         /// <summary>
+        /// Groundedness judges only the finished answer.
+        /// </summary>
+        [JsonProperty("check_reasoning")]
+        public bool CheckReasoning { get; } = false;
+
+        /// <summary>
         /// Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window.
         /// </summary>
         [JsonProperty("output_timing")]

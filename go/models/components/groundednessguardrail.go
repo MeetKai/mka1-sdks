@@ -15,6 +15,9 @@ type GroundednessGuardrail struct {
 	// Groundedness checks model output only, so this is always true
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	checkOutput bool `const:"true" json:"check_output"`
+	// Groundedness judges only the finished answer
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	checkReasoning *bool `const:"false" json:"check_reasoning,omitzero"`
 	// Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	outputTiming *string `const:"final" json:"output_timing,omitzero"`
@@ -49,6 +52,10 @@ func (g *GroundednessGuardrail) GetEnabled() *bool {
 
 func (g *GroundednessGuardrail) GetCheckOutput() bool {
 	return true
+}
+
+func (g *GroundednessGuardrail) GetCheckReasoning() *bool {
+	return types.Pointer(false)
 }
 
 func (g *GroundednessGuardrail) GetOutputTiming() *string {

@@ -26,6 +26,8 @@ class GroundednessGuardrailTypedDict(TypedDict):
     r"""Whether this guardrail is enabled"""
     check_output: Literal[True]
     r"""Groundedness checks model output only, so this is always true"""
+    check_reasoning: Literal[False]
+    r"""Groundedness judges only the finished answer"""
     output_timing: Literal["final"]
     r"""Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window."""
     output_window: NotRequired[OutputWindowTypedDict]
@@ -53,6 +55,12 @@ class GroundednessGuardrail(BaseModel):
     ] = True
     r"""Groundedness checks model output only, so this is always true"""
 
+    check_reasoning: Annotated[
+        Annotated[Optional[Literal[False]], AfterValidator(validate_const(False))],
+        pydantic.Field(alias="check_reasoning"),
+    ] = False
+    r"""Groundedness judges only the finished answer"""
+
     output_timing: Annotated[
         Annotated[Optional[Literal["final"]], AfterValidator(validate_const("final"))],
         pydantic.Field(alias="output_timing"),
@@ -71,7 +79,13 @@ class GroundednessGuardrail(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["enabled", "output_timing", "output_window", "input_sources"]
+            [
+                "enabled",
+                "check_reasoning",
+                "output_timing",
+                "output_window",
+                "input_sources",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

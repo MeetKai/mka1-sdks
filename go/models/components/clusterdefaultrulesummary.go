@@ -43,6 +43,8 @@ type ClusterDefaultRuleSummary struct {
 	Enabled bool          `json:"enabled"`
 	// Whether this guardrail also checks model output
 	CheckOutput *bool `json:"check_output,omitzero"`
+	// Check model reasoning text and summaries separately from the answer. Off by default. Streaming timing holds reasoning until cleared. Final timing cannot retract streamed text.
+	CheckReasoning *bool `json:"check_reasoning,omitzero"`
 	// When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
 	OutputTiming *ClusterDefaultRuleSummaryOutputTiming `json:"output_timing,omitzero"`
 	// Request sources this guardrail checks
@@ -83,6 +85,13 @@ func (c *ClusterDefaultRuleSummary) GetCheckOutput() *bool {
 		return nil
 	}
 	return c.CheckOutput
+}
+
+func (c *ClusterDefaultRuleSummary) GetCheckReasoning() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.CheckReasoning
 }
 
 func (c *ClusterDefaultRuleSummary) GetOutputTiming() *ClusterDefaultRuleSummaryOutputTiming {

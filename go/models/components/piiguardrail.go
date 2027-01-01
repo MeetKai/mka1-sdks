@@ -42,13 +42,15 @@ type PiiGuardrail struct {
 	mode string `const:"pii" json:"mode"`
 	// Whether this guardrail is enabled
 	Enabled *bool `default:"true" json:"enabled"`
-	// Also apply this guardrail to model output, not just the request
+	// Check answer text. In mask mode this also masks reasoning.
 	CheckOutput *bool `json:"check_output,omitzero"`
+	// In block mode, also check reasoning text and summaries. Off by default. Mask mode already masks reasoning with check_output.
+	CheckReasoning *bool `json:"check_reasoning,omitzero"`
 	// When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text
 	OutputTiming *PiiGuardrailOutputTiming `json:"output_timing,omitzero"`
 	// When a streaming output check runs: whichever of max_chars and max_ms fills first
 	OutputWindow *OutputWindow `json:"output_window,omitzero"`
-	// Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only.
+	// Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks generated text when check_output or check_reasoning is set. Rules saved before this field existed were set to user messages only.
 	InputSources []GuardrailInputSource `json:"input_sources,omitzero"`
 	// Configuration for personal data (PII) detection and masking guardrail
 	Config *PiiConfig `json:"config,omitzero"`
@@ -81,6 +83,13 @@ func (p *PiiGuardrail) GetCheckOutput() *bool {
 		return nil
 	}
 	return p.CheckOutput
+}
+
+func (p *PiiGuardrail) GetCheckReasoning() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.CheckReasoning
 }
 
 func (p *PiiGuardrail) GetOutputTiming() *PiiGuardrailOutputTiming {

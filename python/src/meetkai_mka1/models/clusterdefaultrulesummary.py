@@ -39,6 +39,8 @@ class ClusterDefaultRuleSummaryTypedDict(TypedDict):
     r"""Request sources this guardrail checks"""
     check_output: NotRequired[bool]
     r"""Whether this guardrail also checks model output"""
+    check_reasoning: NotRequired[bool]
+    r"""Check model reasoning text and summaries separately from the answer. Off by default. Streaming timing holds reasoning until cleared. Final timing cannot retract streamed text."""
     output_timing: NotRequired[ClusterDefaultRuleSummaryOutputTiming]
     r"""When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams"""
     rejection_message: NotRequired[str]
@@ -60,6 +62,9 @@ class ClusterDefaultRuleSummary(BaseModel):
     check_output: Optional[bool] = None
     r"""Whether this guardrail also checks model output"""
 
+    check_reasoning: Optional[bool] = None
+    r"""Check model reasoning text and summaries separately from the answer. Off by default. Streaming timing holds reasoning until cleared. Final timing cannot retract streamed text."""
+
     output_timing: Optional[ClusterDefaultRuleSummaryOutputTiming] = None
     r"""When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams"""
 
@@ -75,7 +80,13 @@ class ClusterDefaultRuleSummary(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["check_output", "output_timing", "rejection_message", "pii"]
+            [
+                "check_output",
+                "check_reasoning",
+                "output_timing",
+                "rejection_message",
+                "pii",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

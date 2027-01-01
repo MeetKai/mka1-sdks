@@ -32,6 +32,12 @@ namespace MeetKai.MKA1.Types.Components
         public bool? CheckOutput { get; set; }
 
         /// <summary>
+        /// Check model reasoning text and summaries separately from the answer. Off by default. Streaming timing holds reasoning until cleared. Final timing cannot retract streamed text.
+        /// </summary>
+        [JsonProperty("check_reasoning")]
+        public bool? CheckReasoning { get; set; }
+
+        /// <summary>
         /// When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams.
         /// </summary>
         [JsonProperty("output_timing")]

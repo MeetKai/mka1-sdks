@@ -101,6 +101,7 @@ func main() {
             components.CreateGuardrailConfigBanWords(
                 components.BanWordsGuardrail{
                     CheckOutput: mka1.Pointer(true),
+                    CheckReasoning: mka1.Pointer(true),
                     OutputTiming: components.BanWordsGuardrailOutputTimingStreaming.ToPointer(),
                     OutputWindow: &components.OutputWindow{
                         MaxChars: mka1.Pointer[int64](400),

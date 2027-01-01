@@ -42,13 +42,15 @@ type ClassifierGuardrail struct {
 	mode string `const:"classifier" json:"mode"`
 	// Whether this guardrail is enabled
 	Enabled *bool `default:"true" json:"enabled"`
-	// Also apply this guardrail to model output, not just the request
+	// Apply this rule to the assistant's answer
 	CheckOutput *bool `json:"check_output,omitzero"`
+	// Check model reasoning text and summaries separately from the answer. Off by default. Streaming timing holds reasoning until cleared. Final timing cannot retract streamed text.
+	CheckReasoning *bool `json:"check_reasoning,omitzero"`
 	// When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text
 	OutputTiming *ClassifierGuardrailOutputTiming `json:"output_timing,omitzero"`
 	// When a streaming output check runs: whichever of max_chars and max_ms fills first
 	OutputWindow *OutputWindow `json:"output_window,omitzero"`
-	// Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only.
+	// Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks generated text when check_output or check_reasoning is set. Rules saved before this field existed were set to user messages only.
 	InputSources []GuardrailInputSource `json:"input_sources,omitzero"`
 	Config       ClassifierConfig       `json:"config"`
 }
@@ -80,6 +82,13 @@ func (c *ClassifierGuardrail) GetCheckOutput() *bool {
 		return nil
 	}
 	return c.CheckOutput
+}
+
+func (c *ClassifierGuardrail) GetCheckReasoning() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.CheckReasoning
 }
 
 func (c *ClassifierGuardrail) GetOutputTiming() *ClassifierGuardrailOutputTiming {
