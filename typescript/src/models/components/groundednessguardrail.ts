@@ -36,6 +36,10 @@ export type GroundednessGuardrail = {
    */
   checkOutput: true;
   /**
+   * Groundedness judges only the finished answer
+   */
+  checkReasoning?: false | undefined;
+  /**
    * Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window.
    */
   outputTiming?: "final" | undefined;
@@ -60,6 +64,7 @@ export const GroundednessGuardrail$inboundSchema: z.ZodType<
     mode: z.literal("groundedness"),
     enabled: z.boolean().default(true),
     check_output: z.literal(true),
+    check_reasoning: z.literal(false).optional(),
     output_timing: z.literal("final").optional(),
     output_window: OutputWindow$inboundSchema.optional(),
     input_sources: z.array(GuardrailInputSource$inboundSchema).optional(),
@@ -67,6 +72,7 @@ export const GroundednessGuardrail$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "check_output": "checkOutput",
+      "check_reasoning": "checkReasoning",
       "output_timing": "outputTiming",
       "output_window": "outputWindow",
       "input_sources": "inputSources",
@@ -78,6 +84,7 @@ export type GroundednessGuardrail$Outbound = {
   mode: "groundedness";
   enabled: boolean;
   check_output: true;
+  check_reasoning?: false | undefined;
   output_timing?: "final" | undefined;
   output_window?: OutputWindow$Outbound | undefined;
   input_sources?: Array<string> | undefined;
@@ -94,6 +101,7 @@ export const GroundednessGuardrail$outboundSchema: z.ZodType<
     mode: z.literal("groundedness"),
     enabled: z.boolean().default(true),
     checkOutput: z.literal(true),
+    checkReasoning: z.literal(false).optional(),
     outputTiming: z.literal("final").optional(),
     outputWindow: OutputWindow$outboundSchema.optional(),
     inputSources: z.array(GuardrailInputSource$outboundSchema).optional(),
@@ -101,6 +109,7 @@ export const GroundednessGuardrail$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       checkOutput: "check_output",
+      checkReasoning: "check_reasoning",
       outputTiming: "output_timing",
       outputWindow: "output_window",
       inputSources: "input_sources",

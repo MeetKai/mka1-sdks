@@ -47,9 +47,13 @@ export type ClassifierGuardrail = {
    */
   enabled?: boolean | undefined;
   /**
-   * Also apply this guardrail to model output, not just the request
+   * Apply this rule to the assistant's answer
    */
   checkOutput?: boolean | undefined;
+  /**
+   * Check model reasoning text and summaries separately from the answer. Off by default. Streaming timing holds reasoning until cleared. Final timing cannot retract streamed text.
+   */
+  checkReasoning?: boolean | undefined;
   /**
    * When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text
    */
@@ -59,7 +63,7 @@ export type ClassifierGuardrail = {
    */
   outputWindow?: OutputWindow | undefined;
   /**
-   * Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only.
+   * Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks generated text when check_output or check_reasoning is set. Rules saved before this field existed were set to user messages only.
    */
   inputSources?: Array<GuardrailInputSource> | undefined;
   config: ClassifierConfig;
@@ -86,6 +90,7 @@ export const ClassifierGuardrail$inboundSchema: z.ZodType<
     mode: z.literal("classifier"),
     enabled: z.boolean().default(true),
     check_output: z.boolean().optional(),
+    check_reasoning: z.boolean().optional(),
     output_timing: ClassifierGuardrailOutputTiming$inboundSchema.optional(),
     output_window: OutputWindow$inboundSchema.optional(),
     input_sources: z.array(GuardrailInputSource$inboundSchema).optional(),
@@ -93,6 +98,7 @@ export const ClassifierGuardrail$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "check_output": "checkOutput",
+      "check_reasoning": "checkReasoning",
       "output_timing": "outputTiming",
       "output_window": "outputWindow",
       "input_sources": "inputSources",
@@ -104,6 +110,7 @@ export type ClassifierGuardrail$Outbound = {
   mode: "classifier";
   enabled: boolean;
   check_output?: boolean | undefined;
+  check_reasoning?: boolean | undefined;
   output_timing?: string | undefined;
   output_window?: OutputWindow$Outbound | undefined;
   input_sources?: Array<string> | undefined;
@@ -120,6 +127,7 @@ export const ClassifierGuardrail$outboundSchema: z.ZodType<
     mode: z.literal("classifier"),
     enabled: z.boolean().default(true),
     checkOutput: z.boolean().optional(),
+    checkReasoning: z.boolean().optional(),
     outputTiming: ClassifierGuardrailOutputTiming$outboundSchema.optional(),
     outputWindow: OutputWindow$outboundSchema.optional(),
     inputSources: z.array(GuardrailInputSource$outboundSchema).optional(),
@@ -127,6 +135,7 @@ export const ClassifierGuardrail$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       checkOutput: "check_output",
+      checkReasoning: "check_reasoning",
       outputTiming: "output_timing",
       outputWindow: "output_window",
       inputSources: "input_sources",

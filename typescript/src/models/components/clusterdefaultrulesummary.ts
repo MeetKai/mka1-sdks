@@ -50,6 +50,10 @@ export type ClusterDefaultRuleSummary = {
    */
   checkOutput?: boolean | undefined;
   /**
+   * Check model reasoning text and summaries separately from the answer. Off by default. Streaming timing holds reasoning until cleared. Final timing cannot retract streamed text.
+   */
+  checkReasoning?: boolean | undefined;
+  /**
    * When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
    */
   outputTiming?: ClusterDefaultRuleSummaryOutputTiming | undefined;
@@ -88,6 +92,7 @@ export const ClusterDefaultRuleSummary$inboundSchema: z.ZodType<
     mode: GuardrailMode$inboundSchema,
     enabled: z.boolean(),
     check_output: z.boolean().optional(),
+    check_reasoning: z.boolean().optional(),
     output_timing: ClusterDefaultRuleSummaryOutputTiming$inboundSchema
       .optional(),
     input_sources: z.array(GuardrailInputSource$inboundSchema),
@@ -96,6 +101,7 @@ export const ClusterDefaultRuleSummary$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "check_output": "checkOutput",
+      "check_reasoning": "checkReasoning",
       "output_timing": "outputTiming",
       "input_sources": "inputSources",
       "rejection_message": "rejectionMessage",
@@ -107,6 +113,7 @@ export type ClusterDefaultRuleSummary$Outbound = {
   mode: string;
   enabled: boolean;
   check_output?: boolean | undefined;
+  check_reasoning?: boolean | undefined;
   output_timing?: string | undefined;
   input_sources: Array<string>;
   rejection_message?: string | undefined;
@@ -123,6 +130,7 @@ export const ClusterDefaultRuleSummary$outboundSchema: z.ZodType<
     mode: GuardrailMode$outboundSchema,
     enabled: z.boolean(),
     checkOutput: z.boolean().optional(),
+    checkReasoning: z.boolean().optional(),
     outputTiming: ClusterDefaultRuleSummaryOutputTiming$outboundSchema
       .optional(),
     inputSources: z.array(GuardrailInputSource$outboundSchema),
@@ -131,6 +139,7 @@ export const ClusterDefaultRuleSummary$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       checkOutput: "check_output",
+      checkReasoning: "check_reasoning",
       outputTiming: "output_timing",
       inputSources: "input_sources",
       rejectionMessage: "rejection_message",

@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.75.24 — 2027-01-01
+### Other changes
+* `sdk.guardrails.getGuardrails()`: `response` Changed
+* `sdk.guardrails.updateGuardrails()`:
+  * `request.updateGuardrailsRequest.guardrails[]` Changed
+  * `response.guardrails[]` Changed
+* `sdk.guardrails.listGuardrailsPolicies()`: `response` Changed
+* `sdk.guardrails.getClusterDefaultGuardrails()`: `response.guardrails[]` Changed
+* `sdk.guardrails.updateClusterDefaultGuardrails()`:
+  * `request.guardrails[]` Changed
+  * `response.guardrails[]` Changed
+* `sdk.guardrails.resetClusterDefaultGuardrails()`: `response.guardrails[]` Changed
+* `sdk.guardrails.getGuardrailsResourcePolicy()`: `response.policy.guardrails[]` Changed
+* `sdk.guardrails.updateGuardrailsResourcePolicy()`:
+  * `request.guardrails[]` Changed
+  * `response.policy.guardrails[]` Changed
+
 ## v0.75.23 — 2026-12-31
 ### Other changes
 * `sdk.audit.exportCases()`: `response.[].harmCategories` Added
